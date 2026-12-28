@@ -1,0 +1,4 @@
+Test_ID,Test_Case,Expected_Result,Observed_Result,Status
+T01,Dataset integrity,"160 rows, 6 columns, no missing values","160 rows, 6 columns, no missing values",PASS
+T02,CPM calculation accuracy,All CPM values match the formula,All CPM values matched,PASS
+T03,Zero library size detection,Zero library size is detected,Invalid library size detected,PASS
