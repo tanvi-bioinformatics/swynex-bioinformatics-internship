@@ -1,4 +1,4 @@
-﻿test_id,test_case,expected,observed,pass_fail,evidence
-T01,Normal input,Dataset should pass,160 records detected,PASS,T01_normal_input.png
-T02,Missing or empty input,Empty dataset detected,Empty dataset detected,PASS,T02_empty_input.png
-T03,Constraint violation,Negative count should be detected,Negative count detected,PASS,T03_constraint_violation.png
+Test_ID,Test_Case,Expected_Result,Observed_Result,Status
+T01,Normal input,160 records with correct CPM values,160 records; CPM values verified,PASS
+T02,Empty input,Empty input should be rejected,Empty input detected,PASS
+T03,Zero library size,Zero library size should be rejected,Library size must be greater than zero,PASS

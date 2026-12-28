@@ -1,68 +1,73 @@
-# SWYNEX Bioinformatics Internship – Task 1
+
+# SWYNEX Bioinformatics Internship – Task 2
 
 ## Project Title
-Select Licensed Dataset – Data Provenance and Validation
+Normalize Expression Data
 
 ## 1. Objective
-To inspect the supplied synthetic gene expression dataset, create a working copy, document its provenance, and perform validation tests to check data quality.
+To normalize synthetic gene expression counts using library-size normalization (CPM) and inspect zero raw counts.
 
 ## 2. Dataset Information
-- Dataset: practice-data.csv
-- Source: Supplied by SWYNEX.
-- Type: Synthetic gene expression dataset.
+- Input: practice-data.csv
+- Source: Supplied by SWYNEX
+- Dataset type: Synthetic gene expression data
 - Total records: 160
-- Total columns: 5
+- Total fields: 5
 
-## 3. Folder Structure
-- `original data/` – Contains the original dataset and data dictionary.
-- `working data/` – Contains the working copy of the dataset.
-- `validation/` – Contains validation results and the original validation template.
-- `evidence/` – Contains screenshots of the three validation tests.
-- `inspect_data.py` – Python script for initial data inspection.
-- `validate_data.py` – Python script for validation testing.
-- `data-provenance.md` – Documents dataset source, assumptions, processing, and limitations.
-- `README.md` – Project overview and execution instructions.
-
-## 4. Requirements
+## 3. Tools Used
 - Python 3.14
-- Pandas library
+- Pandas
+- NumPy
+- Visual Studio Code
 
-## 5. Setup
-Install Pandas using:
+## 4. Normalization Method
 
-`pip install pandas`
+Counts Per Million (CPM):
 
-## 6. Execution
-Run these commands from the Task 1 folder:
+CPM = (Raw Count / Library Size) × 1,000,000
 
-`python inspect_data.py`
+The normalized_count column contains the calculated CPM values.
 
-`python validate_data.py`
+## 5. Workflow
+1. Read the working dataset.
+2. Check required columns and missing values.
+3. Validate raw counts and library sizes.
+4. Calculate CPM values.
+5. Inspect zero raw counts.
+6. Save normalized counts as a CSV file.
+7. Validate the output using three test cases.
 
-## 7. Validation Summary
+## 6. Zero Count Inspection
+- Total records: 160
+- Zero raw counts detected: 0
 
-Three validation cases were performed:
+## 7. Validation
+- T01: Normal input – PASS
+- T02: Empty input – PASS
+- T03: Zero library size – PASS
 
-| Test ID | Test Case | Result |
-|---|---|---|
-| T01 | Normal input | PASS |
-| T02 | Empty input | PASS |
-| T03 | Negative raw count | PASS |
+Detailed results are available in validation/validation-results.csv.
 
-All three test cases produced the expected results.
+## 8. Output
+normalized_data/normalized-counts.csv
 
-## 8. Output Files
-- `working data/practice-data-working.csv`
-- `validation/validation-results.csv`
-- Screenshots stored in `evidence/`
+## 9. Assumptions
+- Raw counts must be non-negative.
+- Library sizes must be greater than zero.
+- Required input fields must be present.
+- Original input values are retained.
+- CPM is calculated independently for each record using its supplied library size.
 
-## 9. Limitations
-- The dataset is synthetic and intended for educational purposes only.
-- It does not represent real biological or patient data.
-- No clinical conclusions or biological interpretations were made.
+## 10. Limitations
+- The dataset is synthetic and intended for educational use.
+- CPM normalization does not account for all biological or technical biases.
+- No clinical or biological conclusions should be drawn.
 - No external dataset licence was supplied or independently verified.
 
-## 10. Reproducibility
-The workflow was performed locally using Python and Pandas. The original dataset was retained unchanged, and validation tests were performed using separate test data.
+## 11. Reproducibility
+Run the following commands from the Task 2 folder:
 
-The scripts, working dataset, validation results, and evidence screenshots are included in this project folder.
+python normalize_data.py
+python validate_task2.py
+
+The original dataset is preserved separately from the working and normalized outputs.
