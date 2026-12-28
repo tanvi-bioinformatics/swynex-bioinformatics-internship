@@ -1,4 +1,0 @@
-Test_ID,Test_Case,Expected_Result,Observed_Result,Status
-T01,Normal input,160 records with correct CPM values,160 records; CPM values verified,PASS
-T02,Empty input,Empty input should be rejected,Empty input detected,PASS
-T03,Zero library size,Zero library size should be rejected,Library size must be greater than zero,PASS
